@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: chicago-boat-show
+    runtime: node
+    buildCommand: ""
+    startCommand: node artifacts/boat-booth/serve-dist.mjs
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
