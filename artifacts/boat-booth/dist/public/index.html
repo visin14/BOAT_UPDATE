@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Chicago Boat Show — See Yourself On The Water</title>
+    <meta name="description" content="Step up, strike a pose, and get dropped into your dream boat day at the Chicago Boat Show." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Chicago Boat Show — See Yourself On The Water" />
+    <meta property="og:description" content="Step up, strike a pose, and get dropped into your dream boat day at the Chicago Boat Show." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chicago Boat Show — See Yourself On The Water" />
+    <meta name="twitter:description" content="Step up, strike a pose, and get dropped into your dream boat day at the Chicago Boat Show." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+    <style>
+      /* ── Chicago Boat Show Brand ─────────────────────────── */
+      :root {
+        --cbs-teal:  #007279;
+        --cbs-navy:  #0A2340;
+        --cbs-bg:    #F0F8F9;
+      }
+      /* Swap lime → CBS teal throughout the app */
+      .bb-root { --bb-lime: var(--cbs-teal) !important; }
+      /* White text on teal CTA link-buttons only (not scene picker cards) */
+      .bb-root a[style*="--bb-lime"] { color: #ffffff !important; }
+      /* Marquee bar: teal instead of orange */
+      .bb-track { background: var(--cbs-teal) !important; color: #fff !important; }
+      /* Monogram icon: keep the rounded-full (it's a square icon — perfect) */
+      nav img[src="/monogram.png"] {
+        object-fit: cover !important;
+      }
+      /* Horizontal logo next to monogram */
+      nav a[href="#top"] {
+        min-width: 0;
+        overflow: visible !important;
+      }
+      #cbs-nav-logo {
+        height: clamp(20px, 3vw, 30px);
+        width: auto;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+      }
+      /* ── Registration overlay ───────────────────────────── */
+      #cbs-reg { font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif; }
+      #cbs-reg input[type="text"],
+      #cbs-reg input[type="email"],
+      #cbs-reg input[type="tel"] {
+        width: 100%; box-sizing: border-box;
+        padding: 12px 14px; font-size: 15px;
+        border: 2px solid #CBD5E1; border-radius: 10px;
+        outline: none; background: #fff; color: #0A2340;
+        transition: border-color .15s;
+      }
+      #cbs-reg input:focus { border-color: #007279; box-shadow: 0 0 0 3px rgba(0,114,121,.15); }
+      #cbs-reg label.field-label {
+        display: block; font-size: 13px; font-weight: 700;
+        color: #0A2340; margin-bottom: 5px; letter-spacing: .01em;
+      }
+      #cbs-reg-submit {
+        width: 100%; padding: 15px; font-size: 17px; font-weight: 800;
+        background: #007279; color: #fff; border: none; border-radius: 50px;
+        cursor: pointer; transition: background .15s, transform .1s;
+      }
+      #cbs-reg-submit:hover { background: #005c61; }
+      #cbs-reg-submit:active { transform: scale(.98); }
+      #cbs-newsletter-wrap {
+        background: #E0F2F4; border-radius: 12px; padding: 14px 16px;
+        display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+      }
+      #cbs-newsletter-wrap input[type="checkbox"] {
+        width: 18px; height: 18px; min-width: 18px;
+        accent-color: #007279; margin-top: 1px; cursor: pointer;
+      }
+    </style>
+
+    <!-- ── Chicago Boat Show Registration Overlay ─────────── -->
+    <div id="cbs-reg" style="position:fixed;inset:0;z-index:99999;background:#fff;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(24px,5vw,56px) 20px 40px;">
+      <img src="/logo-vertical.png" alt="Discover Boating Chicago Boat Show" style="max-width:clamp(140px,30vw,200px);margin-bottom:clamp(20px,4vw,36px);">
+      <div style="max-width:480px;width:100%;background:#F0F8F9;border:2px solid #007279;border-radius:20px;padding:clamp(20px,5vw,36px);">
+        <h1 style="font-size:clamp(22px,4vw,28px);font-weight:800;color:#0A2340;margin:0 0 6px;letter-spacing:-.02em;">Welcome to the AI Photo Booth!</h1>
+        <p style="color:#3A5670;margin:0 0 24px;font-size:15px;line-height:1.5;">Enter your info to get started — your photo will be ready in about 60 seconds.</p>
+        <form id="cbs-reg-form" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div>
+              <label class="field-label" for="cbs-fn">First Name <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="cbs-fn" name="firstName" required autocomplete="given-name" placeholder="Jane">
+            </div>
+            <div>
+              <label class="field-label" for="cbs-ln">Last Name <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="cbs-ln" name="lastName" required autocomplete="family-name" placeholder="Smith">
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label class="field-label" for="cbs-zip">ZIP Code <span style="color:#e53e3e">*</span></label>
+            <input type="tel" id="cbs-zip" name="zipCode" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="60601">
+          </div>
+          <div style="margin-bottom:20px;">
+            <label class="field-label" for="cbs-email">Email Address <span style="color:#e53e3e">*</span></label>
+            <input type="email" id="cbs-email" name="email" required autocomplete="email" placeholder="jane@example.com">
+          </div>
+          <div id="cbs-newsletter-wrap" style="margin-bottom:22px;">
+            <input type="checkbox" id="cbs-nl" name="newsletter">
+            <label for="cbs-nl" style="font-size:12px;color:#3A5670;line-height:1.55;cursor:pointer;">
+              <strong style="display:block;font-size:13px;color:#0A2340;margin-bottom:4px;">I agree!</strong>
+              Please send me important boat show information, including the boat show newsletter, event details and updates, and other information from Discover Boating, National Marine Manufacturers Association, and their respective sponsors, exhibitors, partners, affiliates and subsidiaries, including information about upcoming boat shows and educational events, marine products, and other offerings and advertisements. You can withdraw your subscription at any time. Please refer to our privacy policy or contact us for more details.
+            </label>
+          </div>
+          <div id="cbs-reg-err" style="display:none;color:#c53030;font-size:13px;margin-bottom:12px;padding:10px 14px;background:#FFF5F5;border-radius:8px;border:1px solid #FEB2B2;"></div>
+          <button type="submit" id="cbs-reg-submit">Start My Experience →</button>
+        </form>
+      </div>
+      <p style="margin-top:20px;font-size:12px;color:#94A3B8;text-align:center;max-width:380px;">By continuing you agree to allow photos to be taken as part of this interactive experience.</p>
+    </div>
+
+    <script>
+    (function () {
+      'use strict';
+
+      /* ── Registration gate ──────────────────────────────────────────── */
+      var overlay = document.getElementById('cbs-reg');
+      var form = document.getElementById('cbs-reg-form');
+      var errBox = document.getElementById('cbs-reg-err');
+      var registered = false;
+
+      function showOverlay() {
+        registered = false;
+        overlay.style.display = 'flex';
+        form.reset();
+        errBox.style.display = 'none';
+      }
+
+      function hideOverlay(data) {
+        registered = true;
+        overlay.style.display = 'none';
+        // Store for potential API use; console.log for operator visibility
+        try { sessionStorage.setItem('cbs_guest', JSON.stringify(data)); } catch(e){}
+        console.info('[CBS Photo Booth] Guest registered:', data);
+      }
+
+      /* Show form again whenever the guest navigates back to home */
+      var origPushState = history.pushState.bind(history);
+      history.pushState = function(state, title, url) {
+        origPushState(state, title, url);
+        if (url === '/' || url === '' || url === window.location.origin + '/') {
+          showOverlay();
+        }
+      };
+      var origReplaceState = history.replaceState.bind(history);
+      history.replaceState = function(state, title, url) {
+        origReplaceState(state, title, url);
+        if (url === '/' || url === '') showOverlay();
+      };
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        errBox.style.display = 'none';
+
+        var fn = document.getElementById('cbs-fn').value.trim();
+        var ln = document.getElementById('cbs-ln').value.trim();
+        var zip = document.getElementById('cbs-zip').value.trim();
+        var email = document.getElementById('cbs-email').value.trim();
+        var nl = document.getElementById('cbs-nl').checked;
+
+        if (!fn || !ln) { showErr('Please enter your first and last name.'); return; }
+        if (!/^\d{5}$/.test(zip)) { showErr('Please enter a valid 5-digit ZIP code.'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('Please enter a valid email address.'); return; }
+
+        hideOverlay({ firstName: fn, lastName: ln, zipCode: zip, email: email, newsletter: nl, ts: new Date().toISOString() });
+      });
+
+      function showErr(msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      }
+
+      /* ── Inject horizontal logo next to monogram in nav ───────────────── */
+      function injectNavLogo() {
+        var link = document.querySelector('nav a[href="#top"]');
+        if (!link || link.dataset.cbsLogo) return;
+        link.dataset.cbsLogo = '1';
+        /* Hide the empty brand-name span */
+        var span = link.querySelector('span');
+        if (span) span.style.display = 'none';
+        /* Add horizontal logo */
+        var img = document.createElement('img');
+        img.id = 'cbs-nav-logo';
+        img.src = '/logo.png';
+        img.alt = 'Discover Boating Chicago Boat Show';
+        link.appendChild(img);
+      }
+      /* Try once after React mounts, then watch for SPA navigation */
+      setTimeout(injectNavLogo, 300);
+      var navObs = new MutationObserver(injectNavLogo);
+      navObs.observe(document.body, { subtree: true, childList: true });
+
+      /* Only zip: allow digits */
+      document.getElementById('cbs-zip').addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, 5);
+      });
+
+      /* ── Photo logo watermark ───────────────────────────────────────── */
+      var LOGO_SRC = '/logo-vertical.png';
+      var cachedLogo = null;
+
+      function loadLogo() {
+        if (cachedLogo) return Promise.resolve(cachedLogo);
+        return new Promise(function(resolve, reject) {
+          var img = new Image();
+          img.onload = function() { cachedLogo = img; resolve(img); };
+          img.onerror = reject;
+          img.src = LOGO_SRC;
+        });
+      }
+
+      function watermarkBlob(blobUrl) {
+        return Promise.all([
+          fetch(blobUrl).then(function(r) { return r.blob(); }),
+          loadLogo()
+        ]).then(function(results) {
+          var blob = results[0];
+          var logo = results[1];
+          return createImageBitmap(blob).then(function(bmp) {
+            var W = bmp.width, H = bmp.height;
+            var canvas = document.createElement('canvas');
+            canvas.width = W; canvas.height = H;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(bmp, 0, 0);
+
+            /* Stamp logo — bottom-right, 20% of image width */
+            var pad   = Math.round(W * 0.025);
+            var logoW = Math.round(W * 0.20);
+            var logoH = Math.round(logo.naturalHeight * (logoW / logo.naturalWidth));
+            var x = W - logoW - pad;
+            var y = H - logoH - pad;
+
+            /* White card behind logo */
+            var bgPad = Math.round(pad * 0.5);
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            roundRect(ctx, x - bgPad, y - bgPad, logoW + bgPad*2, logoH + bgPad*2, 8);
+            ctx.fill();
+            ctx.drawImage(logo, x, y, logoW, logoH);
+
+            return new Promise(function(res) { canvas.toBlob(res, 'image/jpeg', 0.92); });
+          });
+        });
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      /* Intercept the download <a> created by create.tsx downloadFile() */
+      var origAppendChild = Node.prototype.appendChild;
+      Node.prototype.appendChild = function(child) {
+        if (
+          this === document.body &&
+          child instanceof HTMLAnchorElement &&
+          child.download &&
+          child.href && child.href.startsWith('blob:')
+        ) {
+          var anchor = child;
+          var origHref = anchor.href;
+          watermarkBlob(origHref).then(function(wmBlob) {
+            var newUrl = URL.createObjectURL(wmBlob);
+            var a2 = document.createElement('a');
+            a2.href = newUrl;
+            a2.download = anchor.download;
+            origAppendChild.call(document.body, a2);
+            a2.click();
+            a2.remove();
+            setTimeout(function() { URL.revokeObjectURL(newUrl); }, 2000);
+            URL.revokeObjectURL(origHref);
+          }).catch(function() {
+            /* Fallback: download without watermark */
+            origAppendChild.call(document.body, anchor);
+            anchor.click();
+            anchor.remove();
+          });
+          return child;
+        }
+        return origAppendChild.call(this, child);
+      };
+
+    })();
+    </script>
+
+    <script type="module" crossorigin src="/assets/index-BDO0Qf3x.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D2Lb2SFz.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
