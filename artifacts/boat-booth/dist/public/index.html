@@ -172,6 +172,9 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('Please enter a valid email address.'); return; }
 
         hideOverlay({ firstName: fn, lastName: ln, zipCode: zip, email: email, newsletter: nl, ts: new Date().toISOString() });
+        /* Navigate to home — use captured origPushState to bypass our re-show override */
+        origPushState({}, '', '/');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
       });
 
       function showErr(msg) {
